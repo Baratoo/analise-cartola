@@ -19,6 +19,7 @@ public class PartidaController {
         this.importacaoPartidaService = importacaoPartidaService;
     }
 
+    @GetMapping("/rodadas/{rodada}")
     public CartolaPartidasResponse buscarPartidas(@PathVariable("rodada") Integer rodada)
         throws IOException, InterruptedException {
 

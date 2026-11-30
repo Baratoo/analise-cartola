@@ -1,5 +1,6 @@
 package analise_cartola.desempenho;
 
+import analise_cartola.desempenho.dto.ResumoDesempenhoResponse;
 import analise_cartola.escalacao.Escalacao;
 import analise_cartola.integracao.cartola.CartolaClient;
 import analise_cartola.integracao.cartola.dto.CartolaPontuadosResponse;
@@ -13,11 +14,16 @@ import java.util.List;
 public class DesempenhoController {
 
     private final CartolaClient cartolaClient;
-    ImportacaoDesempenhoService importacaoDesempenhoService;
+    private final ImportacaoDesempenhoService importacaoDesempenhoService;
+    private final HistoricoDesempenhoService historicoDesempenhoService;
+    private final ResumoDesempenhoService resumoDesempenhoService;
 
-    public DesempenhoController(CartolaClient cartolaClient, ImportacaoDesempenhoService importacaoDesempenhoService) {
+    public DesempenhoController(CartolaClient cartolaClient, ImportacaoDesempenhoService importacaoDesempenhoService,
+                                HistoricoDesempenhoService historicoDesempenhoService, ResumoDesempenhoService resumoDesempenhoService) {
         this.cartolaClient = cartolaClient;
         this.importacaoDesempenhoService = importacaoDesempenhoService;
+        this.historicoDesempenhoService = historicoDesempenhoService;
+        this.resumoDesempenhoService = resumoDesempenhoService;
     }
 
     @GetMapping("/rodadas/{rodada}")
@@ -48,5 +54,20 @@ public class DesempenhoController {
 
         return importacaoDesempenhoService.importarIntervalo(temporada, rodadaInicial, rodadaFinal);
     }
+
+    @GetMapping("/atletas/{atletaId}/historico")
+    public List<HistoricoDesempenhoProjection> buscarHistorico(@PathVariable("atletaId") Long atletaId,
+                                                               @RequestParam("temporada") Integer temporada)
+            throws IOException, InterruptedException {
+        return historicoDesempenhoService.buscarHistorico(temporada, atletaId);
+    }
+
+    @GetMapping("/atletas/{atletaId}/resumo")
+    public ResumoDesempenhoResponse buscarResumo(@PathVariable("atletaId") Long atletaId,
+                                                 @RequestParam("temporada") Integer temporada){
+
+        return resumoDesempenhoService.buscarResumo(temporada, atletaId);
+    }
+
 
 }
