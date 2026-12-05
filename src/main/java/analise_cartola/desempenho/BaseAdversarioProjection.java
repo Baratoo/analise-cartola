@@ -1,6 +1,6 @@
 package analise_cartola.desempenho;
 
-public interface BaseAdversarioProtection {
+public interface BaseAdversarioProjection {
 
     DesempenhoAtletaRodada getDesempenho();
 

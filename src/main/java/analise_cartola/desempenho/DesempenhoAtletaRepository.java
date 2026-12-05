@@ -92,7 +92,7 @@ public interface DesempenhoAtletaRepository extends JpaRepository<DesempenhoAtle
             )
         WHERE d.temporada = :temporada
           AND d.rodada BETWEEN :rodadaInicial AND :rodadaFinal
-          AND d.posicaoId = :posicaoId
+          AND (:posicaoId IS NULL OR d.posicaoId = :posicaoId)
           AND d.entrouEmCampo = true
           AND p.valida = true
           AND (
@@ -102,7 +102,7 @@ public interface DesempenhoAtletaRepository extends JpaRepository<DesempenhoAtle
           AND d.clubeId <> :clubeId
         ORDER BY d.rodada, d.id
         """)
-    List<BaseAdversarioProtection> buscarAdversarioBase(@Param("temporada") Integer temporada,
+    List<BaseAdversarioProjection> buscarAdversarioBase(@Param("temporada") Integer temporada,
                                                         @Param("clubeId") Long clubeId,
                                                         @Param("posicaoId") Integer posicaoId,
                                                         @Param("rodadaInicial") Integer rodadaInicial,

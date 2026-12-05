@@ -5,7 +5,7 @@ import analise_cartola.desempenho.ImpactoScout;
 import java.math.BigDecimal;
 
 public record ResumoScoutAdversarioResponse(
-        long Total,
+        long total,
         BigDecimal mediaPorParticipacao,
         int quantidadeParticipacoesComOcorrencia,
         int quantidadeParticipacoesConsideradas,
