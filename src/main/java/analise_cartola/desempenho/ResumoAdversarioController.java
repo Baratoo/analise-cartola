@@ -18,7 +18,8 @@ public class ResumoAdversarioController {
                                                 @RequestParam("temporada") Integer temporada,
                                                 @RequestParam("rodadaInicial") Integer rodadaInicial,
                                                 @RequestParam("rodadaFinal") Integer rodadaFinal,
-                                                @RequestParam(value = "posicaoId", required = false) Integer posicaoId){
-        return resumoAdversarioService.buscarResumo(temporada, clubeId, posicaoId, rodadaInicial, rodadaFinal);
+                                                @RequestParam(value = "posicaoId", required = false) Integer posicaoId,
+                                                @RequestParam(value = "mando", required = false) String mando){
+        return resumoAdversarioService.buscarResumo(temporada, clubeId, posicaoId, rodadaInicial, rodadaFinal, mando);
     }
 }

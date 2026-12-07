@@ -8,7 +8,7 @@ public record ResumoPosicaoAdversarioResponse(
         int quantidadePartidas,
         int quantidadeParticipacoes,
         int quantidadeParticipacoesComPontos,
-        BigDecimal meidaPontosPorParticipacao,
+        BigDecimal mediaPontosPorParticipacao,
         int quantidadePartidasComPontosCompletos,
         BigDecimal mediaPontosPorPartida,
         Map<String, ResumoScoutAdversarioResponse> scouts

@@ -64,9 +64,11 @@ public class DesempenhoController {
 
     @GetMapping("/atletas/{atletaId}/resumo")
     public ResumoDesempenhoResponse buscarResumo(@PathVariable("atletaId") Long atletaId,
-                                                 @RequestParam("temporada") Integer temporada){
-
-        return resumoDesempenhoService.buscarResumo(temporada, atletaId);
+                                                 @RequestParam("temporada") Integer temporada,
+                                                 @RequestParam("rodadaInicial") Integer rodadaInicial,
+                                                 @RequestParam("rodadaFinal") Integer rodadaFinal,
+                                                 @RequestParam(value = "mando", required = false) String mando){
+        return resumoDesempenhoService.buscarResumo(temporada, atletaId,  rodadaInicial, rodadaFinal, mando);
     }
 
 

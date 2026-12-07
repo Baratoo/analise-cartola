@@ -21,11 +21,19 @@ public class ResumoAdversarioService {
     }
 
     public Map<Integer, List<BaseAdversarioProjection>> buscarAgrupados(Integer temporada, Long clubeId, Integer posicaoId,
-                                                                        Integer rodadaInicial, Integer rodadaFinal){
+                                                                        Integer rodadaInicial, Integer rodadaFinal, String mando){
 
         validarParametros(temporada, clubeId, posicaoId, rodadaInicial, rodadaFinal);
 
-        List<BaseAdversarioProjection> registros = desempenhoAtletaRepository.buscarAdversarioBase(temporada, clubeId, posicaoId, rodadaInicial, rodadaFinal);
+        if (mando != null) {
+            mando = mando.trim().toUpperCase(Locale.ROOT);
+
+            if (!"CASA".equals(mando) && !"FORA".equals(mando)) {
+                throw new IllegalArgumentException("O mando deve ser CASA ou FORA.");
+            }
+        }
+
+        List<BaseAdversarioProjection> registros = desempenhoAtletaRepository.buscarAdversarioBase(temporada, clubeId, posicaoId, rodadaInicial, rodadaFinal, mando);
 
         Map<Integer, List<BaseAdversarioProjection>> porPosicao = new TreeMap<>();
 
@@ -174,9 +182,9 @@ public class ResumoAdversarioService {
     }
 
     public ResumoAdversarioResponse buscarResumo(Integer temporada, Long clubeId, Integer posicaoId,
-                                                 Integer rodadaInicial, Integer rodadaFinal) {
+                                                 Integer rodadaInicial, Integer rodadaFinal, String mando) {
 
-        Map<Integer, List<BaseAdversarioProjection>> porPosicao = buscarAgrupados(temporada, clubeId, posicaoId, rodadaInicial, rodadaFinal);
+        Map<Integer, List<BaseAdversarioProjection>> porPosicao = buscarAgrupados(temporada, clubeId, posicaoId, rodadaInicial, rodadaFinal, mando);
 
         List<ResumoPosicaoAdversarioResponse> posicoes = new ArrayList<>();
 

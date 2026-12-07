@@ -66,13 +66,22 @@ public interface DesempenhoAtletaRepository extends JpaRepository<DesempenhoAtle
                 OR p.clubeVisitanteId = d.clubeId
             )
         WHERE d.temporada = :temporada
+          AND d.rodada BETWEEN :rodadaInicial AND :rodadaFinal
           AND d.atleta.id = :atletaId
           AND d.entrouEmCampo = true
           AND p.valida = true
+           AND (
+               :mando IS NULL
+               OR (:mando = 'CASA' AND d.clubeId = p.clubeMandanteId)
+               OR (:mando = 'FORA' AND d.clubeId = p.clubeVisitanteId)
+           )
         ORDER BY d.rodada
         """)
     List<BaseResumoDesempenhoProjection> buscarBaseResumo(@Param("temporada") Integer temporada,
-                                                          @Param("atletaId") Long atletaID);
+                                                          @Param("atletaId") Long atletaID,
+                                                          @Param("rodadaInicial") Integer rodadaInicial,
+                                                          @Param("rodadaFinal") Integer rodadaFinal,
+                                                          @Param("mando") String mando);
 
     @Query("""
         SELECT
@@ -95,6 +104,11 @@ public interface DesempenhoAtletaRepository extends JpaRepository<DesempenhoAtle
           AND (:posicaoId IS NULL OR d.posicaoId = :posicaoId)
           AND d.entrouEmCampo = true
           AND p.valida = true
+           AND (
+               :mando IS NULL
+               OR (:mando = 'CASA' AND p.clubeMandanteId = :clubeId)
+               OR (:mando = 'FORA' AND p.clubeVisitanteId = :clubeId)
+           )
           AND (
               p.clubeMandanteId = :clubeId
               OR p.clubeVisitanteId = :clubeId
@@ -106,7 +120,34 @@ public interface DesempenhoAtletaRepository extends JpaRepository<DesempenhoAtle
                                                         @Param("clubeId") Long clubeId,
                                                         @Param("posicaoId") Integer posicaoId,
                                                         @Param("rodadaInicial") Integer rodadaInicial,
-                                                        @Param("rodadaFinal") Integer rodadaFinal);
+                                                        @Param("rodadaFinal") Integer rodadaFinal,
+                                                        @Param("mando") String mando);
+    @Query("""
+        SELECT
+            d.posicaoId AS posicaoId,
+            COUNT(d.id) AS quantidadeParticipacoesComPontos,
+            SUM(d.pontos) AS totalPontos
+        FROM DesempenhoAtletaRodada d
+        JOIN Partida p
+            ON p.temporada = d.temporada
+            AND p.rodada = d.rodada
+            AND (
+                p.clubeMandanteId = d.clubeId
+                OR p.clubeVisitanteId = d.clubeId
+            )
+        WHERE d.temporada = :temporada
+          AND d.rodada BETWEEN :rodadaInicial AND :rodadaFinal
+          AND (:posicaoId IS NULL OR d.posicaoId = :posicaoId)
+          AND d.entrouEmCampo = true
+          AND p.valida = true
+          AND d.pontos IS NOT NULL
+        GROUP BY d.posicaoId
+        ORDER BY d.posicaoId
+        """)
+    List<ReferenciaPosicaoProjection> buscarReferenciaPosicao(@Param("temporada") Integer temporada,
+                                                              @Param("posicaoId") Integer posicaoId,
+                                                              @Param("rodadaInicial") Integer rodadaInicial,
+                                                              @Param("rodadaFinal") Integer rodadaFinal);
 
 
 }
